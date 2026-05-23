@@ -1,23 +1,33 @@
-import logo from './logo.svg';
+
+import { useState,useRef } from 'react';
 import './App.css';
 
+
 function App() {
+  const [x,setx]=useState([])
+const valueRef=useRef();
+const add=()=>{
+  const value=valueRef.current.value;
+  setx([...x,value])
+valueRef.current.value=""
+}
+const rest=()=>{
+  setx([])
+}
   return (
     <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+      <h2>To Do List</h2>
+      <ul>
+        {
+            x.map((item)=>{
+              return <li>{item}</li>
+            })
+        }
+      </ul>
+
+      <input ref={valueRef} placeholder="Enter Your Task" />
+      <button onClick={add} >Add</button>
+      <button onClick={rest} >Rest</button>
     </div>
   );
 }
